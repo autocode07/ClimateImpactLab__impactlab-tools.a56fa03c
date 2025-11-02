@@ -1,0 +1,10 @@
+numpy
+netcdf4
+xarray
+pandas
+scipy
+bottleneck
+geopandas
+gdal
+dask
+matplotlib
