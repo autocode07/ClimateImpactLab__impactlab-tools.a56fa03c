@@ -54,14 +54,6 @@ def gather_configtree(d, parse_lists=False):
             out.data[k] = gather_configtree(v, parse_lists=parse_lists)
             out.data[k].parent = out
 
-        # If list has mappings, replace mappings with new ConfigDicts
-        if parse_lists and isinstance(v, list):
-            for idx, item in enumerate(v):
-                if isinstance(item, collections_abc.MutableMapping):
-                    cd = gather_configtree(item, parse_lists=parse_lists)
-                    cd.parent = out
-                    out.data[k][idx] = cd
-
     return out
 
 
