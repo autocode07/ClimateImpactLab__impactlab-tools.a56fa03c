@@ -118,10 +118,7 @@ class ConfigDict(UserDict, object):
         self.parent = None
 
         for k, v in self.data.items():
-            # Normalize string keys, only when needed
-            if isinstance(k, str) and (k.isupper() or '_' in k):
-                new_key = self._normalize_key(k)
-                self.data[new_key] = self.pop(k)
+            pass
 
         self.key_access_stack = dict()
 
