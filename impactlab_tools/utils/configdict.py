@@ -245,16 +245,6 @@ class ConfigDict(UserDict, object):
             # immediately return False.
             for k, v in self.data.items():
                 if parse_lists and isinstance(v, list):
-                    for item in v:
-                        try:
-                            child_used = item.accessed_all_keys(
-                                search=search,
-                                parse_lists=parse_lists,
-                            )
-                            if child_used is False:
-                                return False
-                        except AttributeError:
-                            continue
                     continue
 
                 try:
