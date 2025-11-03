@@ -266,26 +266,3 @@ class ConfigDict(UserDict, object):
                     continue
 
         return True
-
-    def merge(self, x, xparent=False):
-        """Merge, returning new copy
-
-        Parameters
-        ----------
-        x : ConfigDict or dict
-        xparent : bool, optional
-            Attach ``x.parent`` to ``out.parent``? If False, attaches
-            ``self.parent``. Only works if `x` is :py:class:`ConfigDict`.
-
-        Return
-        ------
-        out : ConfigDict
-            Merged ConfigDict, using copied values from ``self``.
-        """
-        out = self.copy()
-        out.update(x)
-
-        if xparent is True:
-            out.parent = x.parent
-
-        return out
